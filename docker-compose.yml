@@ -30,3 +30,11 @@ services:
       PMA_PORT: 3306
     depends_on:
       - mysql
+
+  node-app:
+    build: ./node-app   
+    container_name: my-node-app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mysql
