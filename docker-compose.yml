@@ -43,3 +43,16 @@ services:
     container_name: my-redis
     ports:
       - "6379:6379"
+  wordpress:
+    image: wordpress:latest
+    container_name: my-wordpress
+    restart: always
+    ports:
+      - "8082:80"
+    environment:
+      WORDPRESS_DB_HOST: mysql
+      WORDPRESS_DB_USER: user
+      WORDPRESS_DB_PASSWORD: password
+      WORDPRESS_DB_NAME: mydb
+    depends_on:
+      - mysql
